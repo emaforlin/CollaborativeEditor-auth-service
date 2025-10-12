@@ -13,7 +13,7 @@ func GetEnvOrDefault(key, defaultValue string) string {
 	return defaultValue
 }
 
-// getPortFromEnv returns port from environment variable or default if not set/invalid
+// GetPortFromEnv returns the port number from the specified environment variable, or the default value if the variable is not set or invalid.
 func GetPortFromEnv(key string, defaultValue int) int {
 	if value := os.Getenv(key); value != "" {
 		if port, err := strconv.Atoi(value); err == nil {
