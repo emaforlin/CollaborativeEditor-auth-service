@@ -5,6 +5,7 @@ import (
 	"os"
 	"strconv"
 
+	"github.com/emaforlin/ce-auth-service/models"
 	"github.com/emaforlin/ce-auth-service/repository"
 )
 
@@ -36,9 +37,7 @@ func (m *Migrator) RunMigrations() error {
 	// Add all models that need to be migrated here
 	models := []interface{}{
 		// Add new models here as the application grows
-		// &models.User{},
-		// &models.Role{},
-		// &models.Permission{},
+		&models.User{},
 	}
 
 	// Run AutoMigrate for all models
