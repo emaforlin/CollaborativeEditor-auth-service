@@ -42,7 +42,7 @@ func (h *HttpServer) setupRoutes() {
 
 func (h *HttpServer) Start() error {
 	if h.userService == nil {
-		panic("user service cannot be nil")
+		return fmt.Errorf("user service cannot be nil")
 	}
 	return h.router.Run(":" + h.port)
 }
