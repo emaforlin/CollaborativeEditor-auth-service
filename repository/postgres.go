@@ -93,7 +93,7 @@ func (p *PostgresRepositoryImpl) ListUsers(limit, offset int) (users []models.Us
 
 	users, err = gorm.G[models.User](p.db).Limit(limit).Offset(offset).Find(ctx)
 	if err != nil {
-		err = fmt.Errorf("failed to update user: %w", err)
+		err = fmt.Errorf("failed to list users: %w", err)
 	}
 	return
 }
