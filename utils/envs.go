@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-// getEnvOrDefault returns environment variable value or default if not set
+// GetEnvOrDefault returns the value of the specified environment variable, or the provided default if the variable is not set.
 func GetEnvOrDefault(key, defaultValue string) string {
 	if value := os.Getenv(key); value != "" {
 		return value
