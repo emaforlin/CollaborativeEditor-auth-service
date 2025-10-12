@@ -1,7 +1,14 @@
 package server
 
 import (
+	"context"
 	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
 	"github.com/emaforlin/ce-auth-service/service"
 	"github.com/gin-gonic/gin"
@@ -9,7 +16,7 @@ import (
 
 type HttpServer struct {
 	router *gin.Engine
-	port   string
+	srv    *http.Server
 
 	userService *service.UserService
 	authService *service.AuthService
@@ -34,7 +41,7 @@ func (s *HttpServer) SetUserService(service *service.UserService) error {
 func NewHttpServer(port string) *HttpServer {
 	server := &HttpServer{
 		router: gin.Default(),
-		port:   port,
+		srv:    &http.Server{},
 	}
 	server.setupRoutes()
 	return server
@@ -59,5 +66,36 @@ func (h *HttpServer) Start() error {
 		return fmt.Errorf("user service cannot be nil")
 	}
 
-	return h.router.Run(":" + h.port)
+	h.srv = &http.Server{
+		Addr:    ":9000",
+		Handler: h.router.Handler(),
+	}
+
+	go func() {
+		if err := h.srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			log.Fatalf("listen: %s\n", err)
+		}
+	}()
+
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	log.Printf("Shutting down server...")
+	h.Stop()
+
+	return nil
+}
+
+func (h *HttpServer) Stop() error {
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	if err := h.srv.Shutdown(ctx); err != nil {
+		log.Println("Server shutdown:", err)
+		return err
+	}
+
+	log.Println("Server exiting")
+	return nil
 }
