@@ -27,3 +27,24 @@ func (h *HttpServer) registerUser(c *gin.Context) {
 		"message": "User registered",
 	})
 }
+
+func (h *HttpServer) authenticateUser(c *gin.Context) {
+	var body service.LoginUserDto
+	if err := c.Bind(&body); err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{
+			"message": "Unauthorized",
+		})
+		return
+	}
+
+	token, err := h.authService.LoginUser(body)
+	if err == nil {
+		c.JSON(http.StatusOK, gin.H{
+			"token": token,
+		})
+		return
+	}
+	c.JSON(http.StatusUnauthorized, gin.H{
+		"message": "Unauthorized",
+	})
+}
