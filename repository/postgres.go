@@ -65,26 +65,23 @@ func (p *PostgresRepositoryImpl) GetUserByEmail(email string) (*models.User, err
 }
 
 // UpdateUser updates an existing user in the database
-func (p *PostgresRepositoryImpl) UpdateUser(user models.User) (rows int, err error) {
+func (p *PostgresRepositoryImpl) UpdateUser(user models.User) error {
 	ctx := context.Background()
 
-	rows, e := gorm.G[models.User](p.db).Where("id = ?", user.ID).Updates(ctx, user)
-
-	if e != nil {
-		err = fmt.Errorf("failed to update user: %w", e)
+	if _, err := gorm.G[models.User](p.db).Where("id = ?", user.ID).Updates(ctx, user); err != nil {
+		return fmt.Errorf("failed to update user: %w", err)
 	}
-	return
+	return nil
 }
 
 // DeleteUser deletes a user from the database
-func (p *PostgresRepositoryImpl) DeleteUser(id string) (rows int, err error) {
+func (p *PostgresRepositoryImpl) DeleteUser(id string) error {
 	ctx := context.Background()
 
-	rows, e := gorm.G[models.User](p.db).Where("id = ?", id).Delete(ctx)
-	if e != nil {
-		err = fmt.Errorf("failed to delete user: %w", e)
+	if _, err := gorm.G[models.User](p.db).Where("id = ?", id).Delete(ctx); err != nil {
+		return fmt.Errorf("failed to delete user: %w", err)
 	}
-	return
+	return nil
 }
 
 // ListUsers retrieves all users with optional pagination
