@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 
@@ -63,6 +64,9 @@ func (p *PostgresRepositoryImpl) GetUserByEmail(email string) (*models.User, err
 
 	user, err := gorm.G[models.User](p.db).Where("email = ?", email).First(ctx)
 	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, fmt.Errorf("user not found")
+		}
 		return nil, fmt.Errorf("failed to find user: %w", err)
 	}
 	return &user, nil
