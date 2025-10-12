@@ -8,6 +8,7 @@ import (
 	"github.com/emaforlin/ce-auth-service/models"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
+	"gorm.io/gorm/logger"
 )
 
 type PostgresRepositoryImpl struct {
@@ -16,7 +17,10 @@ type PostgresRepositoryImpl struct {
 
 func NewPostgresRepository(user string, pass string, host string, port int, dbname string) *PostgresRepositoryImpl {
 	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%d sslmode=disable TimeZone=UTC", host, user, pass, dbname, port)
-	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
+		TranslateError: true,
+		Logger:         logger.Default.LogMode(logger.Silent),
+	})
 	if err != nil {
 		log.Fatal("Failed database connection", err)
 	}
