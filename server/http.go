@@ -17,7 +17,7 @@ type HttpServer struct {
 
 func (s *HttpServer) SetAuthService(service *service.AuthService) error {
 	if service == nil {
-		return fmt.Errorf("user service cannot be nil")
+		return fmt.Errorf("auth service cannot be nil")
 	}
 	s.authService = service
 	return nil
