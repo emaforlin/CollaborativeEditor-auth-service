@@ -42,6 +42,7 @@ func (h *HttpServer) authenticateUser(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"token": token,
 		})
+		return
 	}
 	c.JSON(http.StatusUnauthorized, gin.H{
 		"message": "Unauthorized",
