@@ -14,6 +14,10 @@ type AuthService struct {
 	repo repository.UserRepository
 }
 
+func NewAuthService(repo repository.UserRepository) *AuthService {
+	return &AuthService{repo: repo}
+}
+
 func (a *AuthService) LoginUser(loginData LoginUserDto) (string, error) {
 	user, err := a.repo.GetUserByEmail(loginData.Email)
 	if err != nil {

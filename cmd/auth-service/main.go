@@ -26,7 +26,10 @@ func main() {
 	userRepository := repository.NewPostgresRepository(user, pass, host, dbport, dbname)
 
 	userService := service.NewUserService(userRepository)
+	authService := service.NewAuthService(userRepository)
+
 	httpServer.SetUserService(userService)
+	httpServer.SetAuthService(authService)
 
 	// Start the server
 	if err := httpServer.Start(); err != nil {
