@@ -1,3 +1,9 @@
 #!/bin/bash
 
-DB_USER=postgres DB_PASSWORD=postgres DB_HOST=localhost DB_PORT=5432 DB_NAME=auth_service go run ./cmd/migrations/migrate.go
+DB_USER=${DB_USER}
+DB_PASSWORD=${DB_PASSWORD}
+DB_HOST=${DB_HOST}
+DB_PORT=${DB_PORT}
+DB_NAME=${DB_NAME}
+
+go run ./cmd/migrations/migrate.go
