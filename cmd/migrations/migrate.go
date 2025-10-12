@@ -2,11 +2,10 @@ package main
 
 import (
 	"log"
-	"os"
-	"strconv"
 
 	"github.com/emaforlin/ce-auth-service/models"
 	"github.com/emaforlin/ce-auth-service/repository"
+	"github.com/emaforlin/ce-auth-service/utils"
 )
 
 // Migrator handles database migrations using GORM AutoMigrate
@@ -17,11 +16,11 @@ type Migrator struct {
 // NewMigrator creates a new migrator instance
 func NewMigrator() *Migrator {
 	// Get database connection parameters from environment variables
-	user := getEnvOrDefault("DB_USER", "postgres")
-	pass := getEnvOrDefault("DB_PASSWORD", "password")
-	host := getEnvOrDefault("DB_HOST", "localhost")
-	port := getPortFromEnv("DB_PORT", 5432)
-	dbname := getEnvOrDefault("DB_NAME", "auth_service")
+	user := utils.GetEnvOrDefault("DB_USER", "postgres")
+	pass := utils.GetEnvOrDefault("DB_PASSWORD", "password")
+	host := utils.GetEnvOrDefault("DB_HOST", "localhost")
+	port := utils.GetPortFromEnv("DB_PORT", 5432)
+	dbname := utils.GetEnvOrDefault("DB_NAME", "auth_service")
 
 	repo := repository.NewPostgresRepository(user, pass, host, port, dbname)
 
@@ -48,24 +47,6 @@ func (m *Migrator) RunMigrations() error {
 
 	log.Println("Database migrations completed successfully!")
 	return nil
-}
-
-// getEnvOrDefault returns environment variable value or default if not set
-func getEnvOrDefault(key, defaultValue string) string {
-	if value := os.Getenv(key); value != "" {
-		return value
-	}
-	return defaultValue
-}
-
-// getPortFromEnv returns port from environment variable or default if not set/invalid
-func getPortFromEnv(key string, defaultValue int) int {
-	if value := os.Getenv(key); value != "" {
-		if port, err := strconv.Atoi(value); err == nil {
-			return port
-		}
-	}
-	return defaultValue
 }
 
 func main() {
